@@ -117,3 +117,71 @@ Matrix2x2Set& Matrix2x2Set::operator-=(const Matrix2x2& item) {
     remove(item);
     return *this;
 }
+
+Matrix2x2Set Matrix2x2Set::operator|(const Matrix2x2Set& other) const {
+    Matrix2x2Set res(*this);
+
+    for (size_t i = 0; i < other.size_; ++i) {
+        res.add(other.data_[i]);
+    }
+
+    return res;
+}
+
+Matrix2x2Set Matrix2x2Set::operator&(const Matrix2x2Set& other) const {
+    Matrix2x2Set res;
+
+    for (size_t i = 0; i < size_; ++i) {
+        if (other.contains(data_[i])) {
+            res.add(data_[i]);
+        }
+    }
+
+    return res;
+}
+
+Matrix2x2Set Matrix2x2Set::operator-(const Matrix2x2Set& other) const {
+    Matrix2x2Set res;
+
+    for (size_t i = 0; i < size_; ++i) {
+        if (!other.contains(data_[i])) {
+            res.add(data_[i]);
+        }
+    }
+
+    return res;
+}
+
+bool Matrix2x2Set::operator==(const Matrix2x2Set& other) const {
+    if (size_ != other.size_) {
+        return false;
+    }
+
+    for (size_t i = 0; i < size_; ++i) {
+        if (!other.contains(data_[i])) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool Matrix2x2Set::operator!=(const Matrix2x2Set& other) const {
+    return !(*this == other);
+}
+
+std::ostream& operator<<(std::ostream& os, const Matrix2x2Set& set) {
+    os << "{";
+
+    for (size_t i = 0; i < set.size_; ++i) {
+        if (i != 0) {
+            os << ",";
+        }
+
+        os << " " << set.data_[i];
+    }
+
+    os << " }";
+
+    return os;
+}
