@@ -20,10 +20,10 @@ int main() {
     }
 
     std::cout << "Capacity growth demonstration:\n";
-    std::cout << "Size: " << stress.size() << '\n';
-    std::cout << "Capacity: " << stress.capacity() << '\n';
-    std::cout << "Allocations: " << allocations << '\n';
-    std::cout << "Copied elements: " << copied << '\n';
+    std::cout << "> Size: " << stress.size() << '\n';
+    std::cout << "> Capacity: " << stress.capacity() << '\n';
+    std::cout << "> Allocations: " << allocations << '\n';
+    std::cout << "> Copied elements: " << copied << '\n';
 
     return 0;
 }
