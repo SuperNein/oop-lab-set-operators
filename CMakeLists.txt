@@ -10,12 +10,30 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type: Debug | Release | RelWithDebInfo" FORCE)
 endif()
 
+ # Warnings
 add_library(compiler_warnings INTERFACE)
 if(MSVC)
     target_compile_options(compiler_warnings INTERFACE /W4 /Zi)
     target_link_options(compiler_warnings INTERFACE /DEBUG)
 else()
     target_compile_options(compiler_warnings INTERFACE -Wall -Wextra -Wpedantic -Werror -g)
+endif()
+
+# Sanitizers
+option(ENABLE_SANITIZERS "Enable ASan and UBSan" OFF)
+if(ENABLE_SANITIZERS)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang|AppleClang)$" AND NOT MSVC)
+        target_compile_options(compiler_warnings INTERFACE
+            -fsanitize=address,undefined
+            -fno-omit-frame-pointer
+            -fno-sanitize-recover=undefined
+        )
+        target_link_options(compiler_warnings INTERFACE
+            -fsanitize=address,undefined
+        )
+    else()
+        message(FATAL_ERROR "Unsupported compiler for ASan and UBSan")
+    endif()
 endif()
 
 # Source files
