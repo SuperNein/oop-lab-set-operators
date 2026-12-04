@@ -41,7 +41,8 @@ Matrix2x2Set& Matrix2x2Set::operator=(const Matrix2x2Set& other) {
 
 Matrix2x2Set& Matrix2x2Set::operator=(Matrix2x2Set&& other) noexcept {
     if (this != &other) {
-        swap(other);
+        Matrix2x2Set tmp(std::move(other));
+        swap(tmp);
     }
     return *this;
 }
